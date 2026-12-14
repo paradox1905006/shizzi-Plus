@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -59,6 +60,7 @@ fun HomePage(
         HomeHeader(
             state = state,
             onOpenSettings = actions.onOpenSettings,
+            onOpenDevices = actions.onOpenDevices,
         )
 
         HomeBody(state = state, actions = actions)
@@ -87,12 +89,14 @@ data class HomeActions(
     val onCancel: () -> Unit,
     val onOpenSettings: () -> Unit,
     val onOpenEasterEgg: () -> Unit,
+    val onOpenDevices: () -> Unit,
 )
 
 @Composable
 private fun HomeHeader(
     state: SessionUiState,
     onOpenSettings: () -> Unit,
+    onOpenDevices: () -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -106,6 +110,13 @@ private fun HomeHeader(
         }
 
         Spacer(Modifier.weight(1f))
+
+        ShizziIconButton(
+            icon = Icons.Filled.Devices,
+            contentDescription = stringResource(R.string.hotspot_devices),
+            onClick = onOpenDevices,
+            tint = ShizziTheme.colors.onSurfaceMuted,
+        )
 
         ShizziIconButton(
             icon = Icons.Filled.Settings,

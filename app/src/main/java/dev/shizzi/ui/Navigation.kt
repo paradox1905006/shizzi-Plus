@@ -24,6 +24,8 @@ enum class Screen(val depth: Int) {
     SETTINGS(1),
     LOG(2),
     EASTER_EGG(1),
+    DEVICES(1),
+    HISTORY(2),
 }
 
 private const val SlideFraction = 6

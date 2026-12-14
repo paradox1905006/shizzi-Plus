@@ -54,14 +54,17 @@ val gomobileBind by tasks.registering(Exec::class) {
 android {
     namespace = "dev.shizzi"
     compileSdk = 35
+    ndkVersion = "27.2.12479018"
 
     defaultConfig {
-        applicationId = "dev.shizzi"
+        // Android package names allow only letters, digits, "_" and "."; a "+" is rejected
+        // by the build, so Shizzi+ uses "shizziplus". namespace stays dev.shizzi (source packages).
+        applicationId = "com.dparadox.shizziplus"
 
         minSdk = 30
         targetSdk = 35
-        versionCode = 8
-        versionName = "0.6.0"
+        versionCode = 11
+        versionName = "0.6.0-plus.3"
 
         buildConfigField("int", "SERVICE_BUILD_ID", "${sourceFingerprint(projectDir)}")
 

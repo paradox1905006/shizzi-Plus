@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -37,6 +38,7 @@ import dev.shizzi.ui.theme.AccentChoice
 import dev.shizzi.ui.theme.DesignLanguage
 import dev.shizzi.ui.theme.ScreenPadding
 import dev.shizzi.ui.theme.ShizziTheme
+import dev.shizzi.ui.theme.Spacing
 import dev.shizzi.ui.theme.ThemeChoice
 import dev.shizzi.ui.theme.standardTween
 
@@ -276,5 +278,21 @@ private fun AboutSection(toasts: ToastState) {
         label = SettingsText(title = stringResource(R.string.author), subtitle = "carlelieser.dev"),
         isExternal = true,
         onClick = { open("carlelieser.dev", AUTHOR_URL) },
+    )
+
+    // Shizzi+ fork credits. The original author stays credited and linked above.
+    SettingsAction(
+        label = SettingsText(
+            title = stringResource(R.string.forked_from_title),
+            subtitle = stringResource(R.string.forked_from_subtitle),
+        ),
+        isExternal = true,
+        onClick = { open("GitHub", SOURCE_URL) },
+    )
+
+    SettingsLabel(
+        title = stringResource(R.string.changes_by_title),
+        subtitle = stringResource(R.string.changes_by_subtitle),
+        modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.md),
     )
 }

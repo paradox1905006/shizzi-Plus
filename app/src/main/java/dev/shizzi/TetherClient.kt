@@ -171,6 +171,25 @@ class TetherClient {
             }
         }
 
+    /** Shizzi+: hotspot devices as JSON; throws when Shizuku or the helper is unreachable. */
+    suspend fun clients(): String = withContext(Dispatchers.IO) {
+        val bound = service()
+        verifyContract(bound)
+        bound.getClients()
+    }
+
+    /** Shizzi+: null once the device is blocked or unblocked; otherwise why not. */
+    suspend fun setClientBlocked(mac: String, blocked: Boolean): String? = withContext(Dispatchers.IO) {
+        runCatching {
+            val bound = service()
+            verifyContract(bound)
+            bound.setClientBlocked(mac, blocked)
+        }.fold(
+            onSuccess = { reply -> reply.takeIf(String::isNotEmpty) },
+            onFailure = { failure -> failure.message ?: "could not reach Shizuku" },
+        )
+    }
+
     suspend fun status(): String = withContext(Dispatchers.IO) {
         service().status
     }

@@ -28,7 +28,7 @@ log says so.
 
 ## Actions
 
-Sent to `dev.shizzi/.AutomationReceiver` as a broadcast.
+Sent to `com.dparadox.shizziplus/dev.shizzi.AutomationReceiver` as a broadcast. Shizzi+ has a new package name; the action names below are unchanged from Shizzi.
 
 | Action | Effect |
 | --- | --- |
@@ -72,7 +72,7 @@ A refused command reports `accepted=false` and changes nothing.
 Add a **System › Send Intent** action:
 
 - Action: `dev.shizzi.action.TOGGLE`
-- Package: `dev.shizzi`
+- Package: `com.dparadox.shizziplus`
 - Class: `dev.shizzi.AutomationReceiver`
 - Target: `Broadcast Receiver`
 - Extra: `token:your-token`
@@ -93,5 +93,5 @@ Useful for checking a setup:
 
 ```
 adb shell am broadcast -a dev.shizzi.action.QUERY_STATUS \
-  -n dev.shizzi/.AutomationReceiver --es token your-token
+  -n com.dparadox.shizziplus/dev.shizzi.AutomationReceiver --es token your-token
 ```

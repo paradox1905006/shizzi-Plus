@@ -26,6 +26,11 @@ interface ITetherService {
 
     int getContractVersion() = 10;
 
+    // Shizzi+: hotspot devices (JSON) and per-device blocking; empty string means success.
+    String getClients() = 11;
+
+    String setClientBlocked(String mac, boolean blocked) = 12;
+
     // Shizuku calls this on an old helper when a new version starts or the app unbinds with remove.
     void destroy() = 16777114;
 }

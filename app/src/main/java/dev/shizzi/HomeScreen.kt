@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import dev.shizzi.ui.DevicesPage
 import dev.shizzi.ui.DiagnosticsToast
 import dev.shizzi.ui.EasterEggPage
 import dev.shizzi.ui.HandleBack
+import dev.shizzi.ui.HistoryPage
 import dev.shizzi.ui.HomeActions
 import dev.shizzi.ui.HomePage
 import dev.shizzi.ui.TetheringActions
@@ -62,7 +64,11 @@ fun HomeScreen(state: AppState, actions: AppActions, startScreen: Screen = Scree
     val goHome = { current.value = Screen.HOME }
 
     val goBack = {
-        current.value = if (current.value == Screen.LOG) Screen.SETTINGS else Screen.HOME
+        current.value = when (current.value) {
+            Screen.LOG -> Screen.SETTINGS
+            Screen.HISTORY -> Screen.DEVICES
+            else -> Screen.HOME
+        }
     }
     HandleBack(current.value, goBack)
 
@@ -116,6 +122,12 @@ private fun ScreenBody(screen: Screen, context: ScreenContext) {
         Screen.SETTINGS -> SettingsRoute(context)
         Screen.LOG -> LogRoute(context)
         Screen.EASTER_EGG -> EasterEggPage(onDismiss = context.navigation.goHome)
+        Screen.DEVICES -> DevicesPage(
+            toasts = context.toasts,
+            onBack = context.navigation.goHome,
+            onOpenHistory = { context.navigation.open(Screen.HISTORY) },
+        )
+        Screen.HISTORY -> HistoryPage(onBack = context.navigation.goBack)
     }
 }
 
@@ -130,6 +142,7 @@ private fun HomeRoute(context: ScreenContext) {
             onCancel = actions.onCancel,
             onOpenSettings = { context.navigation.open(Screen.SETTINGS) },
             onOpenEasterEgg = { context.navigation.open(Screen.EASTER_EGG) },
+            onOpenDevices = { context.navigation.open(Screen.DEVICES) },
         ),
     )
 }

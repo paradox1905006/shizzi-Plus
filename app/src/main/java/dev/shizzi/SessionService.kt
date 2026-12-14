@@ -240,6 +240,7 @@ class SessionService : Service() {
     }
 
     private fun publishState() {
+        ClientManager.get(this).onSessionState(internalState.value)
         notificationManager().notify(
             NOTIFICATION_ID,
             notification.build(internalState.value, isStopping),

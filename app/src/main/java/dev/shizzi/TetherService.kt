@@ -18,6 +18,7 @@ class TetherService : ITetherService.Stub {
     private val compatibility: CompatibilityCheck by lazy { CompatibilityCheck(shellContext) }
     private val apexInstaller: ApexInstaller by lazy { ApexInstaller() }
     private val succession: HelperSuccession by lazy { HelperSuccession() }
+    private val hotspotClients: HotspotClients by lazy { HotspotClients(shellContext) }
 
     @Suppress("unused")
     constructor() : this(acquireSystemContext())
@@ -82,6 +83,19 @@ class TetherService : ITetherService.Stub {
     override fun getStatus(): String =
         runCatching { session.status() }
             .getOrElse { failure -> sessionError("getStatus", failure) }
+
+    override fun getClients(): String =
+        runCatching { hotspotClients.snapshotJson() }
+            .getOrElse { failure ->
+                Log.e(TAG, "getClients failed", failure)
+                org.json.JSONObject().apply {
+                    put("error", "${failure.javaClass.simpleName}: ${failure.message}")
+                }.toString()
+            }
+
+    override fun setClientBlocked(mac: String?, blocked: Boolean): String =
+        runCatching { hotspotClients.setBlocked(mac.orEmpty(), blocked) }
+            .getOrElse { failure -> "${failure.javaClass.simpleName}: ${failure.message}" }
 
     override fun setLogging(enabled: Boolean) {
         SessionLog.setEnabled(enabled)

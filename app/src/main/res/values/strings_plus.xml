@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by Shizzi+ (fork). Kept apart from strings.xml so upstream merges stay clean. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="forked_from_title">Forked from Shizzi</string>
+    <string name="forked_from_subtitle">Original author: carlelieser</string>
+    <string name="changes_by_title">New changes added by D.Paradox</string>
+    <string name="changes_by_subtitle">Shizzi+ hotspot client management</string>
+
+    <string name="hotspot_devices">Hotspot devices</string>
+    <string name="devices_section_cap">Data cap</string>
+    <string name="devices_section_devices">Devices</string>
+    <string name="devices_section_speed">Speed limit</string>
+    <string name="devices_cap_title">Master data cap</string>
+    <string name="devices_cap_hint">When all devices together reach this in one session, the session stops and every device loses internet.</string>
+    <string name="devices_cap_progress">%1$s of %2$s used this session</string>
+    <string name="devices_off">Off</string>
+    <string name="devices_loading">Looking for devices…</string>
+    <string name="devices_empty">No devices yet. Turn the hotspot on and connect a device.</string>
+    <string name="devices_debug">Details: %1$s</string>
+    <string name="devices_error">Could not reach the Shizuku helper: %1$s</string>
+    <string name="devices_status_online">Online</string>
+    <string name="devices_status_offline">Offline</string>
+    <string name="devices_status_blocked">Blocked</string>
+    <string name="devices_status_blocked_limit">Blocked (limit)</string>
+    <string name="devices_usage">Session ↓ %1$s ↑ %2$s · Total ↓ %3$s ↑ %4$s</string>
+    <string name="devices_usage_unavailable">Data usage unavailable on this device</string>
+    <string name="devices_limit">Limit %1$s</string>
+    <string name="devices_unblock_note">Unblocking a device that reached its limit removes the limit.</string>
+    <string name="devices_speed_title">Per-device speed limit</string>
+    <string name="devices_speed_text">Not available. Limiting one device\'s speed needs traffic shaping (tc or iptables), which Android blocks for the shell privilege Shizuku gives, and the hotspot has no per-device rate setting. It would need Shizuku running as root.</string>
+
+    <string name="action_block">Block device</string>
+    <string name="action_unblock">Unblock device</string>
+    <string name="action_set_limit">Set data limit</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_reset_usage">Reset usage</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="hint_size">e.g. 500 MB or 1.5 GB (empty for none)</string>
+    <string name="hint_name">Name</string>
+    <string name="invalid_size">Enter a size like 500 MB</string>
+
+    <string name="msg_blocked">%1$s blocked</string>
+    <string name="msg_unblocked">%1$s unblocked</string>
+    <string name="msg_block_failed">Could not change the block: %1$s</string>
+
+    <string name="history_title">Session history</string>
+    <string name="history_empty">No finished sessions yet.</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_totals">%1$s · ↓ %2$s ↑ %3$s · up to %4$d devices</string>
+    <string name="history_device_line">%1$s  ↓ %2$s ↑ %3$s</string>
+    <string name="history_reason_cap">Data cap reached (%1$s)</string>
+    <string name="history_reason_stopped">Stopped</string>
+
+    <string name="alert_channel_name">Hotspot alerts</string>
+    <string name="alert_channel_description">Data cap reached and devices blocked</string>
+    <string name="alert_cap_title">Hotspot data cap reached</string>
+    <string name="alert_cap_text">%1$s used of %2$s. Internet was cut for every device.</string>
+    <string name="alert_device_title">%1$s was blocked</string>
+    <string name="alert_device_text">It reached its %1$s data limit.</string>
+    <string name="alert_block_failed_title">Could not block %1$s</string>
+    <string name="alert_block_failed_text">%1$s</string>
+</resources>

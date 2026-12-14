@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.window.Dialog
 import dev.shizzi.Automation
 import dev.shizzi.AutomationCommand
+import dev.shizzi.BuildConfig
 import dev.shizzi.R
 import dev.shizzi.ui.theme.ShizziTheme
 import dev.shizzi.ui.theme.currentLocale
@@ -81,7 +82,7 @@ private fun ColumnScope.SetupContent(token: String, toasts: ToastState) {
 @Composable
 @ReadOnlyComposable
 private fun connectionFields(token: String) = listOf(
-    SetupField(stringResource(R.string.field_package), "dev.shizzi"),
+    SetupField(stringResource(R.string.field_package), BuildConfig.APPLICATION_ID),
     SetupField(stringResource(R.string.field_class), "dev.shizzi.AutomationReceiver"),
     SetupField(stringResource(R.string.field_target), stringResource(R.string.broadcast_receiver)),
     SetupField(stringResource(R.string.field_extra_name), Automation.EXTRA_TOKEN),
